@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Love Vault - Happy Valentine's Day ❤️</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #1a0033 0%, #330033 50%, #4d0039 100%);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Particle Background */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particles::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, rgba(255, 182, 193, 0.3), transparent),
+        radial-gradient(2px 2px at 60px 70px, rgba(255, 105, 180, 0.3), transparent),
+        radial-gradient(1px 1px at 50px 50px, rgba(255, 255, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(255, 182, 193, 0.3), transparent),
+        radial-gradient(2px 2px at 90px 10px, rgba(255, 105, 180, 0.3), transparent);
+    background-size: 200px 200px;
+    animation: particleFloat 20s linear infinite;
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-200px); }
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Welcome Screen */
+.welcome-content {
+    text-align: center;
+    max-width: 800px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 182, 193, 0.3);
+}
+
+.glowing-text {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #ff69b4, #ff1493, #ff69b4);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 3s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+@keyframes glow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #ffb6c1;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.love-note {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin: 30px 0;
+    color: #ffc0cb;
+}
+
+.cta-button {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+    font-family: 'Georgia', serif;
+    margin-top: 20px;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+}
+
+/* Vault Door */
+.vault-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.vault-door {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        inset 0 0 50px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(255, 105, 180, 0.3);
+    position: relative;
+    animation: vaultPulse 2s ease-in-out infinite;
+}
+
+@keyframes vaultPulse {
+    0%, 100% { box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 105, 180, 0.3); }
+    50% { box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5), 0 0 70px rgba(255, 105, 180, 0.5); }
+}
+
+.vault-circle {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #3a3a3a, #1a1a1a);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 
+        inset 0 0 30px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.vault-handle {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(145deg, #ff69b4, #ff1493);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+    animation: handleRotate 4s linear infinite;
+}
+
+@keyframes handleRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.vault-handle::before {
+    content: '';
+    width: 30px;
+    height: 60px;
+    background: #ff1493;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 5px;
+}
+
+.vault-bolts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.bolt {
+    width: 20px;
+    height: 20px;
+    background: #666;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.bolt:nth-child(1) { top: 10%; left: 50%; transform: translateX(-50%); }
+.bolt:nth-child(2) { top: 25%; right: 15%; }
+.bolt:nth-child(3) { top: 50%; right: 5%; }
+.bolt:nth-child(4) { bottom: 25%; right: 15%; }
+.bolt:nth-child(5) { bottom: 10%; left: 50%; transform: translateX(-50%); }
+.bolt:nth-child(6) { bottom: 25%; left: 15%; }
+.bolt:nth-child(7) { top: 50%; left: 5%; }
+.bolt:nth-child(8) { top: 25%; left: 15%; }
+
+/* Combination Lock */
+.combination-lock {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 182, 193, 0.3);
+    min-width: 400px;
+}
+
+.combination-lock h2 {
+    color: #ff69b4;
+    margin-bottom: 15px;
+}
+
+.hint {
+    color: #ffc0cb;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+#combination {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.5rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ff69b4;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: 5px;
+}
+
+#combination::placeholder {
+    color: rgba(255, 182, 193, 0.5);
+}
+
+.unlock-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Georgia', serif;
+}
+
+.unlock-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+}
+
+.error-message {
+    color: #ff6b6b;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* Vault Interior */
+.vault-interior {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.vault-title {
+    font-size: 3rem;
+    color: #ff69b4;
+    margin-bottom: 10px;
+}
+
+.vault-subtitle {
+    font-size: 1.3rem;
+    color: #ffc0cb;
+    margin-bottom: 50px;
+    font-style: italic;
+}
+
+/* Treasure Grid */
+.treasure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.treasure-box {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 182, 193, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.treasure-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+    border-color: #ff69b4;
+}
+
+.treasure-box.locked {
+    opacity: 0.7;
+}
+
+.treasure-box.unlocked {
+    border-color: #50fa7b;
+    box-shadow: 0 0 20px rgba(80, 250, 123, 0.3);
+}
+
+.treasure-box.unlocked .box-status {
+    color: #50fa7b;
+}
+
+.box-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.treasure-box h3 {
+    color: #ff69b4;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.box-status {
+    color: #ffc0cb;
+    font-size: 0.9rem;
+}
+
+.master-box {
+    grid-column: 1 / -1;
+    background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 105, 180, 0.1));
+    border: 3px solid #ffd700;
+}
+
+.master-box .box-icon {
+    font-size: 5rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #2a0033, #1a0033);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 2px solid #ff69b4;
+    box-shadow: 0 0 50px rgba(255, 105, 180, 0.5);
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 2rem;
+    color: #ff69b4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #ff1493;
+    transform: rotate(90deg);
+}
+
+/* Riddle Screen */
+.riddle-text {
+    font-size: 1.3rem;
+    color: #ffc0cb;
+    margin: 30px 0;
+    line-height: 1.6;
+}
+
+#riddleAnswer {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ff69b4;
+    border-radius: 10px;
+    color: #fff;
+    margin: 20px 0;
+}
+
+.answer-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Georgia', serif;
+}
+
+.answer-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+}
+
+/* Content Screen */
+#treasureContent {
+    color: #ffc0cb;
+    line-height: 1.8;
+}
+
+#treasureContent h2 {
+    color: #ff69b4;
+    margin-bottom: 20px;
+}
+
+#treasureContent p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+#treasureContent ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+#treasureContent li {
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(255, 105, 180, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid #ff69b4;
+}
+
+/* Master Modal */
+.master-modal .modal-content {
+    background: linear-gradient(145deg, #1a0033, #330033);
+    border: 3px solid #ffd700;
+}
+
+.master-screen {
+    text-align: center;
+}
+
+.master-hint {
+    font-size: 1.3rem;
+    color: #ffc0cb;
+    margin: 30px 0;
+    font-style: italic;
+}
+
+.master-input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.3rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    color: #fff;
+    margin: 20px 0;
+    letter-spacing: 3px;
+}
+
+.master-input::placeholder {
+    color: rgba(255, 215, 0, 0.5);
+    letter-spacing: normal;
+}
+
+.master-image {
+    margin: 30px 0;
+}
+
+.master-audio {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 105, 180, 0.3);
+}
+
+.final-reveal {
+    text-align: center;
+}
+
+.master-title {
+    font-size: 3rem;
+    background: linear-gradient(45deg, #ffd700, #ff69b4, #ffd700);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 3s ease-in-out infinite;
+    margin-bottom: 30px;
+}
+
+.heart-animation {
+    font-size: 6rem;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+}
+
+.big-text {
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin: 30px 0;
+}
+
+.medium-text {
+    font-size: 1.4rem;
+    color: #ff69b4;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.final-content {
+    text-align: left;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.final-content h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.final-content p {
+    color: #ffc0cb;
+    margin-bottom: 15px;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    color: #ff69b4;
+    margin-top: 30px;
+    font-size: 1.2rem;
+}
+
+.special-surprise {
+    margin-top: 40px;
+    padding: 30px;
+    background: linear-gradient(145deg, rgba(255, 105, 180, 0.2), rgba(255, 215, 0, 0.2));
+    border-radius: 15px;
+    border: 2px solid #ff69b4;
+}
+
+.surprise-text {
+    font-size: 1.3rem;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .glowing-text {
+        font-size: 2.5rem;
+    }
+    
+    .vault-door {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .vault-circle {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .combination-lock {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .vault-title {
+        font-size: 2rem;
+    }
+    
+    .treasure-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .master-title {
+        font-size: 2rem;
+    }
+    
+    .heart-animation {
+        font-size: 4rem;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ff1493, #ff69b4);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #ff69b4, #ff1493);
+}
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="particles"></div>
+
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-content">
+            <h1 class="glowing-text">The Love Vault</h1>
+            <p class="subtitle">A treasure trove of our memories</p>
+            <p class="love-note">My Dearest Love,<br>Behind this vault lies a collection of moments,<br>memories, and promises that define us.<br>Are you ready to unlock our story?</p>
+            <button class="cta-button" onclick="showVaultDoor()">Open The Vault</button>
+        </div>
+    </div>
+
+    <!-- Vault Door Screen -->
+    <div id="vaultDoorScreen" class="screen">
+        <div class="vault-container">
+            <div class="vault-door">
+                <div class="vault-circle">
+                    <div class="vault-handle"></div>
+                    <div class="vault-bolts">
+                        <div class="bolt"></div>
+                        <div class="bolt"></div>
+                        <div class="bolt"></div>
+                        <div class="bolt"></div>
+                        <div class="bolt"></div>
+                        <div class="bolt"></div>
+                        <div class="bolt"></div>
+                        <div class="bolt"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="combination-lock">
+                <h2>Enter the Combination</h2>
+                <p class="hint">Hint: The day our forever began (DDMMYYYY)</p>
+                <input type="text" id="combination" maxlength="8" placeholder="••••••••">
+                <button onclick="checkCombination()" class="unlock-button">Unlock</button>
+                <p id="errorMessage" class="error-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vault Interior Screen -->
+    <div id="vaultInteriorScreen" class="screen">
+        <div class="vault-interior">
+            <h1 class="vault-title">Welcome Inside Our Vault</h1>
+            <p class="vault-subtitle">Each treasure box holds a piece of my heart for you</p>
+            
+            <div class="treasure-grid">
+                <!-- Treasure Box 1 -->
+                <div class="treasure-box locked" id="box1">
+                    <div class="box-icon">💋</div>
+                    <h3>First Kiss</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 2 -->
+                <div class="treasure-box locked" id="box2">
+                    <div class="box-icon">🤝</div>
+                    <h3>First Touch</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 3 -->
+                <div class="treasure-box locked" id="box3">
+                    <div class="box-icon">📸</div>
+                    <h3>First Photo</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 4 -->
+                <div class="treasure-box locked" id="box4">
+                    <div class="box-icon">💍</div>
+                    <h3>The Big Yes</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 5 -->
+                <div class="treasure-box locked" id="box5">
+                    <div class="box-icon">🎁</div>
+                    <h3>Your First Gift</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 6 -->
+                <div class="treasure-box locked" id="box6">
+                    <div class="box-icon">💝</div>
+                    <h3>My First Gift</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 7 -->
+                <div class="treasure-box locked" id="box7">
+                    <div class="box-icon">📷</div>
+                    <h3>Pre-Wedding Shoot</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 8 -->
+                <div class="treasure-box locked" id="box8">
+                    <div class="box-icon">🥂</div>
+                    <h3>Honeymoon Memories</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Treasure Box 9 -->
+                <div class="treasure-box locked" id="box9">
+                    <div class="box-icon">🙏</div>
+                    <h3>First Blessing</h3>
+                    <p class="box-status">🔒 Locked</p>
+                </div>
+
+                <!-- Master Treasure -->
+                <div class="treasure-box locked master-box" id="masterBox">
+                    <div class="box-icon">💎</div>
+                    <h3>The Ultimate Treasure</h3>
+                    <p class="box-status">🔒 Unlock all others first</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Treasure Content -->
+    <div id="treasureModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <!-- Riddle Screen -->
+            <div id="riddleScreen" class="modal-screen">
+                <h2 id="riddleTitle">Unlock This Treasure</h2>
+                <p id="riddleQuestion" class="riddle-text"></p>
+                <input type="text" id="riddleAnswer" placeholder="Your answer...">
+                <button onclick="checkRiddle()" class="answer-button">Submit Answer</button>
+                <p id="riddleError" class="error-message"></p>
+            </div>
+
+            <!-- Content Screen -->
+            <div id="contentScreen" class="modal-screen" style="display: none;">
+                <div id="treasureContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Master Treasure Modal -->
+    <div id="masterModal" class="modal master-modal">
+        <div class="modal-content master-content">
+            <!-- Password Screen -->
+            <div id="masterPasswordScreen" class="master-screen">
+                <h1 class="master-title">The Ultimate Treasure Awaits</h1>
+                <div class="heart-animation">💎</div>
+                <p class="master-hint">Hint: Type the magic words for me</p>
+                <input type="text" id="masterPassword" class="master-input" placeholder="Enter the magic words...">
+                <button onclick="checkMasterPassword()" class="unlock-button">Unlock Final Treasure</button>
+                <p id="masterError" class="error-message"></p>
+            </div>
+            
+            <!-- Final Reveal Screen -->
+            <div id="finalRevealScreen" class="master-screen" style="display: none;">
+                <div class="final-reveal">
+                    <h1 class="master-title">The Ultimate Treasure</h1>
+                    <div class="heart-animation">❤️</div>
+                    
+                    <!-- Image Container -->
+                    <div class="master-image">
+                        <!-- Replace 'couple-photo.jpg' with your actual photo filename -->
+                        <img src="couple-photo.jpg" alt="Our Beautiful Moment Together" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5); margin: 20px 0;">
+                    </div>
+                    
+                    <!-- Audio Player -->
+                    <div class="master-audio">
+                        <p style="color: #ff69b4; margin: 20px 0; font-size: 1.2rem;">🎵 Listen to my heart singing for you...</p>
+                        <!-- Replace 'my-song.mp3' with your actual audio filename -->
+                        <audio controls autoplay loop style="width: 100%; margin: 20px 0;">
+                            <source src="my-song.mp3" type="audio/mpeg">
+                            <source src="my-song.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    <div class="master-message">
+                        <p class="big-text">You've unlocked all the treasures...</p>
+                        <p class="medium-text">But the greatest treasure of all is YOU</p>
+                        <div class="final-content">
+                            <h3>My Promise to You:</h3>
+                            <p>Every day with you is a gift. Every moment, a treasure. Every smile, a blessing.</p>
+                            <p>From our first kiss in Rourkela to our first blessing at Puri Jagannath Temple, every step of our journey has been magical because I walked it with you.</p>
+                            <p>This Valentine's Day, I promise to continue filling our vault with beautiful memories, endless laughter, and unconditional love.</p>
+                            <p class="signature">Forever yours,<br>Your Anupam ❤️</p>
+                            
+                            <div class="special-surprise">
+                                <h3>And one more thing...</h3>
+                                <p class="surprise-text">🎉 This weekend holds a special surprise for you, my love! Get ready! 🎉</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="closeMasterModal()" class="cta-button">Close & Cherish Forever</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// Configuration
+const VAULT_COMBINATION = "05062022"; // Your special date - where it all began!
+
+// Treasure boxes configuration with riddles and content
+const treasures = {
+    box1: {
+        riddle: "Where did we share our first kiss?",
+        answer: "rourkela, home, rooftop",
+        title: "First Kiss 💋",
+        content: `
+            <h2>Our First Kiss</h2>
+            <p>Rourkela, at your home, on the 3rd floor - when nobody was around...</p>
+            <p>That moment when time stopped for few seconds, when my heart ran fast, when I knew this was forever.</p>
+            <p>The nervousness of getting caught, the excitement of first kiss - I'll never forget it.</p>
+            <p>Every kiss since then has been a reminder of that beautiful moment when we became "us".</p>
+        `
+    },
+    box2: {
+        riddle: "When was the first time you touched my hand?",
+        answer: "engagement, august, 7, 2022, park",
+        title: "First Touch 🤝",
+        content: `
+            <h2>The First Touch</h2>
+            <p><strong>Engagement Day - August 7, 2022 - At the Park</strong></p>
+            <p>Remember that electric feeling when our hands first touched at the park? The butterflies, the warmth, the connection...</p>
+            <p>I was wearing jeans, dashing blue shirt and white tshirt inside. And you had a dark blue kurta dress</p>
+            <p>From that first touch, your hand in mine has felt like home.</p>
+            <p><em>"I want to hold your hand for the rest of my life."</em></p>
+        `
+    },
+    box3: {
+        riddle: "Where was the very first photo we ever took together?",
+        answer: "hotel, natraj, royal, jajpur, road",
+        title: "First Photo 📸",
+        content: `
+            <h2>Our First Photo Together</h2>
+            <p><strong>Hotel Natraj Royal, Jajpur Road</strong></p>
+            <p>The first time we met along with our families in an arranged marriage setting.</p>
+            <p>Little did I know that I would be visiting my wife there.</p>
+            <p>That day, something clicked in me. My gut said you were the one.</p>
+            <p>That day one will always be special.</p>
+        `
+    },
+    box4: {
+        riddle: "After how many days did I say yes to marry you?",
+        answer: "4, four",
+        title: "The Big Yes 💍",
+        content: `
+            <h2>I Said YES! 🎉</h2>
+            <p><strong>After just 4 days...</strong></p>
+            <p>I know how much you tease me that I took 4 days to say yes.</p>
+            <p>But I needed 4 days to figure out if it was just the initial butterflies or I actually liked you.</p>
+            <p>Thank you for choosing me. Thank you for believing in us.</p>
+            <p><em>"From that 'yes' to forever - I choose you every single day."</em></p>
+        `
+    },
+    box5: {
+        riddle: "What was your first customized gift to me?",
+        answer: "keychain, mug",
+        title: "Your First Gift 🎁",
+        content: `
+            <h2>The Keychain & Mug</h2>
+            <p>My first personalized gifts to you - a keychain and a mug.</p>
+            <p>Do you remember the text on the mug?</p>
+            <p>Tere haath me, mera haath ho, saari jannatein, tere saath ho</p>
+            <p>It wasn't about the gift itself, but about showing you that you gave me something to remember you when we were far away.</p>
+        `
+    },
+    box6: {
+        riddle: "What was my first customized gift to you?",
+        answer: "chocolates, chocolate, pillow",
+        title: "My First Gift 💝",
+        content: `
+            <h2>Chocolates & Pillow</h2>
+            <p>Your first customized gifts to me - and I treasure them!</p>
+            <p>The chocolates - to remind you that you are special.</p>
+            <p>The pillow with our pic - to remind you of us everytime you come to bed.</p>
+        `
+    },
+    box7: {
+        riddle: "Where did we do our first pre-wedding photoshoot?",
+        answer: "trishakti, temple, rourkela",
+        title: "Pre-Wedding Shoot 📷",
+        content: `
+            <h2>Trishakti Temple, Rourkela</h2>
+            <p>Our first pre-wedding photoshoot - what a day that was!</p>
+            <p>The temple backdrop, the traditional beauty, you in that white south indian saree look and me in dhoti and white shirt.</p>
+            <p>Every photo captured not just our images, but our joy, our love, our anticipation.</p>
+            <p><em>"In every frame, I see our love story unfolding."</em></p>
+        `
+    },
+    box8: {
+        riddle: "What was the first thing you ever did on our first day of honeymoon?",
+        answer: "wine, alcohol, drank, drink, drinking",
+        title: "Honeymoon Memories 🥂",
+        content: `
+            <h2>Our Honeymoon Begins at Maldives</h2>
+            <p><strong>You drank the complementary sparkling wine... and we celebrated the start of forever!</strong></p>
+            <p>The first day of our honeymoon, the first toast to our marriage, the first of many celebrations together.</p>
+            <p>Not to forget, you spilled half of the wine on yourself while opening.</p>
+            <p>The resort welcomed us with complementary stuff and bed design..</p>
+            <p><em>"Here's to a lifetime of celebrations, adventures, and love."</em></p>
+        `
+    },
+    box9: {
+        riddle: "Which temple did we visit first after marriage?",
+        answer: "puri, jagannath",
+        title: "First Blessing 🙏",
+        content: `
+            <h2>Puri Jagannath Temple</h2>
+            <p>Our first temple visit as husband and wife...</p>
+            <p>Immediately after coming from Maldives.</p>
+            <p>Seeking blessings for our new journey together at the sacred Jagannath Temple in Puri.</p>
+            <p>Standing before the divine, hand in hand, married and blessed - what a perfect beginning!</p>
+            <p>That visit was special - it wasn't just about tradition, it was about starting our married life with faith, hope, and divine grace.</p>
+            <p><em>"May our love be as eternal as the blessings we received that day."</em></p>
+        `
+    }
+};
+
+// Current state
+let currentBox = null;
+let unlockedBoxes = new Set();
+
+// Screen Navigation
+function showVaultDoor() {
+    document.getElementById('welcomeScreen').classList.remove('active');
+    document.getElementById('vaultDoorScreen').classList.add('active');
+}
+
+function showVaultInterior() {
+    document.getElementById('vaultDoorScreen').classList.remove('active');
+    document.getElementById('vaultInteriorScreen').classList.add('active');
+    
+    // Animate vault door opening
+    const vaultDoor = document.querySelector('.vault-door');
+    vaultDoor.style.animation = 'vaultOpen 2s ease-out forwards';
+}
+
+// Check vault combination
+function checkCombination() {
+    const input = document.getElementById('combination').value;
+    const errorMsg = document.getElementById('errorMessage');
+    
+    if (input === VAULT_COMBINATION) {
+        errorMsg.style.color = '#50fa7b';
+        errorMsg.textContent = '✓ Unlocking...';
+        setTimeout(showVaultInterior, 1500);
+    } else {
+        errorMsg.style.color = '#ff6b6b';
+        errorMsg.textContent = '✗ Incorrect combination. Think about our special day...';
+        
+        // Shake animation
+        const lock = document.querySelector('.combination-lock');
+        lock.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            lock.style.animation = '';
+        }, 500);
+    }
+}
+
+// Allow Enter key for combination
+document.addEventListener('DOMContentLoaded', function() {
+    const combinationInput = document.getElementById('combination');
+    if (combinationInput) {
+        combinationInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkCombination();
+            }
+        });
+    }
+});
+
+// Add shake animation to CSS dynamically
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+    
+    @keyframes vaultOpen {
+        0% { transform: scale(1) rotateY(0deg); opacity: 1; }
+        100% { transform: scale(0.5) rotateY(90deg); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+
+// Treasure box click handlers
+document.addEventListener('DOMContentLoaded', function() {
+    // Regular treasure boxes (now 9 boxes)
+    for (let i = 1; i <= 9; i++) {
+        const box = document.getElementById(`box${i}`);
+        if (box) {
+            box.addEventListener('click', () => openTreasureBox(`box${i}`));
+        }
+    }
+    
+    // Master box
+    const masterBox = document.getElementById('masterBox');
+    if (masterBox) {
+        masterBox.addEventListener('click', openMasterBox);
+    }
+});
+
+// Open treasure box
+function openTreasureBox(boxId) {
+    const box = document.getElementById(boxId);
+    
+    if (unlockedBoxes.has(boxId)) {
+        // Already unlocked, show content directly
+        showTreasureContent(boxId);
+    } else {
+        // Show riddle
+        currentBox = boxId;
+        showRiddle(boxId);
+    }
+}
+
+// Show riddle
+function showRiddle(boxId) {
+    const treasure = treasures[boxId];
+    const modal = document.getElementById('treasureModal');
+    const riddleScreen = document.getElementById('riddleScreen');
+    const contentScreen = document.getElementById('contentScreen');
+    
+    document.getElementById('riddleTitle').textContent = `Unlock ${treasure.title}`;
+    document.getElementById('riddleQuestion').textContent = treasure.riddle;
+    document.getElementById('riddleAnswer').value = '';
+    document.getElementById('riddleError').textContent = '';
+    
+    riddleScreen.style.display = 'block';
+    contentScreen.style.display = 'none';
+    modal.classList.add('active');
+    
+    // Focus on input
+    setTimeout(() => {
+        document.getElementById('riddleAnswer').focus();
+    }, 300);
+}
+
+// Check riddle answer
+function checkRiddle() {
+    const answer = document.getElementById('riddleAnswer').value.toLowerCase().trim();
+    const treasure = treasures[currentBox];
+    const errorMsg = document.getElementById('riddleError');
+    
+    // Check if answer matches (you can add multiple acceptable answers)
+    const correctAnswers = treasure.answer.toLowerCase().split(',').map(a => a.trim());
+    
+    if (correctAnswers.some(correct => answer.includes(correct) || correct.includes(answer))) {
+        errorMsg.style.color = '#50fa7b';
+        errorMsg.textContent = '✓ Correct! Unlocking treasure...';
+        
+        // Unlock the box
+        unlockedBoxes.add(currentBox);
+        const box = document.getElementById(currentBox);
+        box.classList.remove('locked');
+        box.classList.add('unlocked');
+        box.querySelector('.box-status').textContent = '✓ Unlocked';
+        
+        // Show content after delay
+        setTimeout(() => {
+            showTreasureContent(currentBox);
+        }, 1000);
+        
+        // Check if all boxes are unlocked
+        checkAllUnlocked();
+    } else {
+        errorMsg.style.color = '#ff6b6b';
+        errorMsg.textContent = '✗ Not quite right. Think carefully...';
+        
+        // Shake animation
+        const riddleScreen = document.getElementById('riddleScreen');
+        riddleScreen.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            riddleScreen.style.animation = '';
+        }, 500);
+    }
+}
+
+// Allow Enter key for riddle answer
+document.addEventListener('DOMContentLoaded', function() {
+    const riddleInput = document.getElementById('riddleAnswer');
+    if (riddleInput) {
+        riddleInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkRiddle();
+            }
+        });
+    }
+});
+
+// Show treasure content
+function showTreasureContent(boxId) {
+    const treasure = treasures[boxId];
+    const riddleScreen = document.getElementById('riddleScreen');
+    const contentScreen = document.getElementById('contentScreen');
+    const treasureContent = document.getElementById('treasureContent');
+    
+    treasureContent.innerHTML = treasure.content;
+    
+    riddleScreen.style.display = 'none';
+    contentScreen.style.display = 'block';
+}
+
+// Close modal
+function closeModal() {
+    const modal = document.getElementById('treasureModal');
+    modal.classList.remove('active');
+    currentBox = null;
+}
+
+// Check if all boxes are unlocked
+function checkAllUnlocked() {
+    if (unlockedBoxes.size === 9) {
+        const masterBox = document.getElementById('masterBox');
+        masterBox.classList.remove('locked');
+        masterBox.classList.add('unlocked');
+        masterBox.querySelector('.box-status').innerHTML = '✓ Ready to unlock!';
+        
+        // Add sparkle effect
+        masterBox.style.animation = 'pulse 1s ease-in-out infinite';
+    }
+}
+
+// Open master box
+function openMasterBox() {
+    if (unlockedBoxes.size === 9) {
+        closeModal();
+        const masterModal = document.getElementById('masterModal');
+        const passwordScreen = document.getElementById('masterPasswordScreen');
+        const revealScreen = document.getElementById('finalRevealScreen');
+        
+        // Show password screen first
+        passwordScreen.style.display = 'block';
+        revealScreen.style.display = 'none';
+        document.getElementById('masterPassword').value = '';
+        document.getElementById('masterError').textContent = '';
+        
+        masterModal.classList.add('active');
+        
+        // Focus on password input
+        setTimeout(() => {
+            document.getElementById('masterPassword').focus();
+        }, 300);
+    } else {
+        alert(`You need to unlock all ${9 - unlockedBoxes.size} remaining treasure boxes first!`);
+    }
+}
+
+// Check master password
+function checkMasterPassword() {
+    const password = document.getElementById('masterPassword').value.toLowerCase().trim();
+    const errorMsg = document.getElementById('masterError');
+    
+    if (password === 'iloveyou' || password === 'i love you') {
+        errorMsg.style.color = '#50fa7b';
+        errorMsg.textContent = '✓ Magic words accepted! Revealing your treasure...';
+        
+        // Show final reveal after delay
+        setTimeout(() => {
+            document.getElementById('masterPasswordScreen').style.display = 'none';
+            document.getElementById('finalRevealScreen').style.display = 'block';
+        }, 1500);
+    } else {
+        errorMsg.style.color = '#ff6b6b';
+        errorMsg.textContent = '✗ Those aren\'t the magic words... Think about what I always say to you ❤️';
+        
+        // Shake animation
+        const passwordScreen = document.getElementById('masterPasswordScreen');
+        passwordScreen.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            passwordScreen.style.animation = '';
+        }, 500);
+    }
+}
+
+// Allow Enter key for master password
+document.addEventListener('DOMContentLoaded', function() {
+    const masterPasswordInput = document.getElementById('masterPassword');
+    if (masterPasswordInput) {
+        masterPasswordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkMasterPassword();
+            }
+        });
+    }
+});
+
+// Close master modal
+function closeMasterModal() {
+    const masterModal = document.getElementById('masterModal');
+    masterModal.classList.remove('active');
+}
+
+// Close modals when clicking outside
+window.addEventListener('click', function(event) {
+    const treasureModal = document.getElementById('treasureModal');
+    const masterModal = document.getElementById('masterModal');
+    
+    if (event.target === treasureModal) {
+        closeModal();
+    }
+    if (event.target === masterModal) {
+        closeMasterModal();
+    }
+});
+
+// Add some floating hearts animation
+function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.style.position = 'fixed';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.bottom = '-50px';
+    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+    heart.style.opacity = '0.7';
+    heart.style.pointerEvents = 'none';
+    heart.style.zIndex = '9999';
+    heart.style.transition = 'all 4s ease-in-out';
+    
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+        heart.style.bottom = '110%';
+        heart.style.opacity = '0';
+    }, 100);
+    
+    setTimeout(() => {
+        heart.remove();
+    }, 4100);
+}
+
+// Create floating hearts periodically
+setInterval(createFloatingHeart, 3000);
+
+// Console message for the curious
+console.log('%c💕 Happy Valentine\'s Day! 💕', 'color: #ff69b4; font-size: 24px; font-weight: bold;');
+console.log('%cMade with love for the most amazing person in the world', 'color: #ffc0cb; font-size: 14px; font-style: italic;');
+    </script>
+</body>
+</html>
