@@ -852,15 +852,24 @@ body {
                     </div>
                     
                     <!-- Audio Player -->
-                    <div class="master-audio">
-                        <p style="color: #ff69b4; margin: 20px 0; font-size: 1.2rem;">🎵 Listen to my heart singing for you...</p>
-                        <!-- Replace 'my-song.mp3' with your actual audio filename -->
-                        <audio controls autoplay loop style="width: 100%; margin: 20px 0;">
+                    <!-- Audio Player with Play Button -->
+                <div class="master-audio">
+                    <p style="color: #ff69b4; margin: 20px 0; font-size: 1.2rem;">🎵 Listen to my heart singing for you...</p>
+                    <button id="playAudioBtn" onclick="playLoveSong()" class="cta-button" style="margin: 20px 0;">
+                        ▶️ Play Our Song
+                    </button>
+                    <audio id="loveAudio" loop style="width: 100%; margin: 20px 0; display: none;">
+                        <source src="my-song.mp3" type="audio/mpeg">
+                        <source src="my-song.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <div id="audioControls" style="display: none;">
+                        <audio controls loop style="width: 100%;">
                             <source src="my-song.mp3" type="audio/mpeg">
                             <source src="my-song.ogg" type="audio/ogg">
-                            Your browser does not support the audio element.
                         </audio>
                     </div>
+                </div>
                     
                     <div class="master-message">
                         <p class="big-text">You've unlocked all the treasures...</p>
@@ -894,6 +903,7 @@ const treasures = {
         riddle: "Where did we share our first kiss?",
         answer: "rourkela, home, rooftop",
         title: "First Kiss 💋",
+        image: "q1.jpg",
         content: `
             <h2>Our First Kiss</h2>
             <p>Rourkela, at your home, on the 3rd floor - when nobody was around...</p>
@@ -906,6 +916,7 @@ const treasures = {
         riddle: "When was the first time you touched my hand?",
         answer: "engagement, august, 7, 2022, park",
         title: "First Touch 🤝",
+        image: "q2.jpg",
         content: `
             <h2>The First Touch</h2>
             <p><strong>Engagement Day - August 7, 2022 - At the Park</strong></p>
@@ -919,6 +930,7 @@ const treasures = {
         riddle: "Where was the very first photo we ever took together?",
         answer: "hotel, natraj, royal, jajpur, road",
         title: "First Photo 📸",
+        image: "q3.jpg",
         content: `
             <h2>Our First Photo Together</h2>
             <p><strong>Hotel Natraj Royal, Jajpur Road</strong></p>
@@ -932,6 +944,7 @@ const treasures = {
         riddle: "After how many days did I say yes to marry you?",
         answer: "4, four",
         title: "The Big Yes 💍",
+        image: "q4.jpg",
         content: `
             <h2>I Said YES! 🎉</h2>
             <p><strong>After just 4 days...</strong></p>
@@ -945,6 +958,7 @@ const treasures = {
         riddle: "What was your first customized gift to me?",
         answer: "keychain, mug",
         title: "Your First Gift 🎁",
+        image: "q5.jpg",
         content: `
             <h2>The Keychain & Mug</h2>
             <p>My first personalized gifts to you - a keychain and a mug.</p>
@@ -957,6 +971,7 @@ const treasures = {
         riddle: "What was my first customized gift to you?",
         answer: "chocolates, chocolate, pillow",
         title: "My First Gift 💝",
+        image: "q6.jpg",
         content: `
             <h2>Chocolates & Pillow</h2>
             <p>Your first customized gifts to me - and I treasure them!</p>
@@ -968,6 +983,7 @@ const treasures = {
         riddle: "Where did we do our first pre-wedding photoshoot?",
         answer: "trishakti, temple, rourkela",
         title: "Pre-Wedding Shoot 📷",
+        image: "q7.jpg",
         content: `
             <h2>Trishakti Temple, Rourkela</h2>
             <p>Our first pre-wedding photoshoot - what a day that was!</p>
@@ -980,6 +996,7 @@ const treasures = {
         riddle: "What was the first thing you ever did on our first day of honeymoon?",
         answer: "wine, alcohol, drank, drink, drinking",
         title: "Honeymoon Memories 🥂",
+        image: "q8.jpg",
         content: `
             <h2>Our Honeymoon Begins at Maldives</h2>
             <p><strong>You drank the complementary sparkling wine... and we celebrated the start of forever!</strong></p>
@@ -993,6 +1010,7 @@ const treasures = {
         riddle: "Which temple did we visit first after marriage?",
         answer: "puri, jagannath",
         title: "First Blessing 🙏",
+        image: "q9.jpg",
         content: `
             <h2>Puri Jagannath Temple</h2>
             <p>Our first temple visit as husband and wife...</p>
@@ -1186,7 +1204,12 @@ function showTreasureContent(boxId) {
     const contentScreen = document.getElementById('contentScreen');
     const treasureContent = document.getElementById('treasureContent');
     
-    treasureContent.innerHTML = treasure.content;
+    // Add image before the content
+    const imageHtml = treasure.image ? 
+        `<img src="${treasure.image}" alt="${treasure.title} Memory" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5); margin: 20px 0;">` 
+        : '';
+    
+    treasureContent.innerHTML = imageHtml + treasure.content;
     
     riddleScreen.style.display = 'none';
     contentScreen.style.display = 'block';
@@ -1318,6 +1341,28 @@ function createFloatingHeart() {
     setTimeout(() => {
         heart.remove();
     }, 4100);
+}
+
+// Play love song function
+function playLoveSong() {
+    const audio = document.getElementById('loveAudio');
+    const playBtn = document.getElementById('playAudioBtn');
+    const audioControls = document.getElementById('audioControls');
+    
+    // Hide play button
+    playBtn.style.display = 'none';
+    
+    // Show audio controls
+    audioControls.style.display = 'block';
+    
+    // Play the audio
+    const audioElement = audioControls.querySelector('audio');
+    if (audioElement) {
+        audioElement.play().catch(error => {
+            console.log('Error playing audio:', error);
+            alert('Unable to play audio. Please try clicking play on the audio controls.');
+        });
+    }
 }
 
 // Create floating hearts periodically
